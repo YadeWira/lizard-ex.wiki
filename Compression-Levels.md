@@ -1,0 +1,29 @@
+Lizard has four compression methods, selected by the absolute value of the level: `-10` to `-49`. The tens digit picks the method, the units digit picks how much effort to spend inside it.
+
+| Levels | Method | What it is |
+|---|---|---|
+| `-10` … `-19` | fastLZ4 | LZ4-style 16-bit bytewise codewords, tuned for decompression speed |
+| `-20` … `-29` | LIZv1 | 24-bit codewords, better ratio, about 75 % of the decompression speed |
+| `-30` … `-39` | fastLZ4 + Huffman | the first method plus Huffman coding of the streams |
+| `-40` … `-49` | LIZv1 + Huffman | the second method plus Huffman, the best ratio this library produces |
+
+Inside a group, a higher level spends more time in the match finder: faster parsers first, then hash chains, then optimal parsing with prices.
+
+## Choosing one
+
+- **Decompression speed is the constraint.** `-10` … `-13`. This is where Lizard differs from the others: it decodes without SSE/AVX, which is an advantage on older or simpler cores.
+- **A balance.** `-17` … `-20`. Around 37 % on Silesia with decompression still above 1.9 GB/s on the original author's machine.
+- **Ratio, and you still care about decoding.** `-30` … `-35`: Huffman gains a few points over `-10` … `-19` and keeps decoding fast.
+- **Best ratio.** `-45` … `-49`. Comparable to zlib and low levels of zstd/brotli, but much slower to compress.
+
+The original benchmarks (2025, silesia.tar, AMD EPYC 9554) are in the [README](https://github.com/YadeWira/lizard-ex#benchmarks); the conclusion there is that zstd has caught up on speed at every ratio, so pick Lizard when you already have the data in this format, or when you need decompression the CPU can do cheaply.
+
+## Block sizes
+
+`-B1` … `-B7` set the maximum block size: 128 KB, 256 KB, 1 MB, 4 MB (default), 16 MB, 64 MB, 256 MB. Bigger blocks mean a better ratio and more memory; decompression speed is mostly unaffected.
+
+`-BD` links blocks: each block may reference the previous one, which improves the ratio on large files at the cost of a slightly slower decoder.
+
+## Determinism
+
+For a given pointer width, the compressed output does not depend on the compiler, the operating system or the CPU: the 64-bit builds (Linux x86_64, Linux arm64, Windows x64) produce identical bytes, and the 32-bit builds (Linux i386, Windows x86) agree with each other. The 32-bit and 64-bit streams may differ at six levels, because the match finder works on offsets and the word size changes which matches it finds — the format is the same and every stream is portable. This is checked by `make test-interop`, see [Testing](Testing).
