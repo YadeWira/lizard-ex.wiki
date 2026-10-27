@@ -18,6 +18,17 @@ Inside a group, a higher level spends more time in the match finder: faster pars
 
 The original benchmarks (2025, silesia.tar, AMD EPYC 9554) are in the [README](https://github.com/YadeWira/lizard-ex#benchmarks); the conclusion there is that zstd has caught up on speed at every ratio, so pick Lizard when you already have the data in this format, or when you need decompression the CPU can do cheaply.
 
+## Speed in this line
+
+2.2.2 took three primitives from LZ4 1.10 without changing the output: the match-length counter, a wider literal copy in the encoder and a wider match copy in the decoder. On silesia.tar (212 MB), best of six interleaved runs:
+
+| Level | 2.2.1 | 2.2.2 |
+|---|---|---|
+| `-10` | 416 MB/s | 451 MB/s |
+| `-11` | 229 MB/s | 244 MB/s |
+
+Levels `-12` … `-49` are unchanged within noise, and the compressed output is byte-identical, so the ratio is identical too.
+
 ## Block sizes
 
 `-B1` … `-B7` set the maximum block size: 128 KB, 256 KB, 1 MB, 4 MB (default), 16 MB, 64 MB, 256 MB. Bigger blocks mean a better ratio and more memory; decompression speed is mostly unaffected.

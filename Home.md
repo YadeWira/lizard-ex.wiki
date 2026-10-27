@@ -1,6 +1,6 @@
 **lizard-ex** is the maintenance line of [Lizard](https://github.com/inikep/lizard), the compressor with very fast decompression.
 
-The code base is Lizard 2.1, with its API and its block and frame formats **unchanged**. What this line adds is everything a library needs to stay usable: a build and test matrix that is actually run, a portability guarantee that is checked instead of assumed, and fixes for the defects that matrix finds.
+The code base is Lizard 2.1, with its API, its block and frame formats and its compression levels **unchanged**: a stream written here decodes with Lizard 2.1, and since 2.2.2 the compressed output is byte-identical release to release.
 
 ```sh
 make                       # lib/liblizard.{a,so} and programs/lizard
@@ -9,18 +9,26 @@ programs/lizard -29 file   # compress to file.liz
 programs/lizard -d file.liz
 ```
 
+## What this line adds
+
+- **A matrix that is actually run on every push.** Linux x86_64 (gcc, clang, `-Werror`, `-Wconversion`, ASan, UBSan), Linux i386, Linux arm64 on a native runner, Windows x86 and x86_64 built with mingw-w64 and executed on a Windows runner, macOS arm64.
+- **A portability guarantee that is checked.** Every stream must decode with every build, and builds that share a pointer width must produce identical bytes (`make test-interop`).
+- **Fuzzing.** Arbitrary and corrupted bytes go to the decoders under ASan and UBSan (`make test-fuzz`). It found a read past the input in the LIZv1 literal copy in its first minute; fixed in 2.2.1.
+- **Fixes** for what the matrix and the fuzzers find, listed in [NEWS](https://github.com/YadeWira/lizard-ex/blob/main/NEWS).
+- **Release binaries** for six targets, reproducible from the tag, with `SHA256SUMS`, each checked before it is attached.
+
 ## Pages
 
 - [Getting started](Getting-Started) — build it, run it, use it from C in five minutes.
-- [Compression levels](Compression-Levels) — the four methods and what to pick.
+- [Compression levels](Compression-Levels) — the four methods, what to pick, and the speeds measured in this line.
 - [Library API](Library-API) — the block API, the frame API and the streaming ones.
-- [Compatibility](Compatibility) — what "drop-in" means here, and what is checked.
+- [Compatibility](Compatibility) — what "drop-in" means here, what is checked, and what this line deliberately does not do.
 - [Building](Building) — every platform, and why Windows needs no Visual Studio.
 - [Testing](Testing) — the suites, what each one covers and how to run them.
 
 ## Releases
 
-Binaries for Linux (x86_64, i386, arm64), Windows (x86, x64) and macOS (arm64) are attached to each [release](https://github.com/YadeWira/lizard-ex/releases), with `SHA256SUMS`. The archives are reproducible from the tag.
+Binaries for Linux (x86_64, i386, arm64), Windows (x86, x64) and macOS (arm64) are attached to each [release](https://github.com/YadeWira/lizard-ex/releases), with `SHA256SUMS`. The archives are reproducible from the tag, and the Windows ones are built with mingw-w64: Visual Studio is not supported since 2.3.0.
 
 ## The original author's note
 
