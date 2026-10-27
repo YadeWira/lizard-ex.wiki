@@ -21,11 +21,13 @@ make -C lib       # just the library
 
 `make windows` cross-compiles a **statically linked** `lizard.exe` with mingw-w64 from any POSIX host. That is the toolchain the release binaries come from, and CI runs those binaries on a real Windows runner (234 checks each) before they are attached to a release.
 
-The MSVC projects in `visual/VS2010/` are still in the tree for people who build inside Visual Studio, and they build with the installed toolset (the project no longer pins the VS2010 one). Nothing in this line depends on them: no job builds with MSVC.
+**Visual Studio is not supported.** The projects that lived in `visual/` were removed in 2.3.0: they were the only build path that needed MSVC, and maintaining a second Windows toolchain bought nothing that mingw-w64 does not do. Release binaries, CI and the tests all use mingw-w64.
+
+The C sources still carry their `_MSC_VER` branches — that is compiler portability, not build files, and some of it lives in the entropy code vendored from zstd — but nothing here builds or is tested with MSVC.
 
 ## CMake
 
-`cmake_unofficial/` has a CMakeLists.txt that produces the library and the tools on any generator, including Visual Studio and Ninja.
+`cmake_unofficial/` has a CMakeLists.txt that produces the library and the tools with the usual generators (Makefiles, Ninja). It is not a supported Windows path: use `make windows`.
 
 ## Flags
 
