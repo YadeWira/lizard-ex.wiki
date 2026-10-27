@@ -25,6 +25,7 @@ programs/lizard -d file.liz
 - [Compatibility](Compatibility) — what "drop-in" means here, what is checked, and what this line deliberately does not do.
 - [Building](Building) — every platform, and why Windows needs no Visual Studio.
 - [Testing](Testing) — the suites, what each one covers and how to run them.
+- [Author benchmarks 2025](Author-Benchmarks-2025) — the run that led the original author to declare Lizard obsolete, as he wrote it.
 
 ## Releases
 

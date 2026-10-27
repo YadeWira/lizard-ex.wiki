@@ -16,7 +16,7 @@ Inside a group, a higher level spends more time in the match finder: faster pars
 - **Ratio, and you still care about decoding.** `-30` … `-35`: Huffman gains a few points over `-10` … `-19` and keeps decoding fast.
 - **Best ratio.** `-45` … `-49`. Comparable to zlib and low levels of zstd/brotli, but much slower to compress.
 
-There are two benchmark tables in the [README](https://github.com/YadeWira/lizard-ex#benchmarks): one measured for this line on an Intel Xeon E5-2697A v4 with lizard-ex 2.3.0, LZ4 1.10.0 and zstd 1.5.7 side by side, and the original author's 2025 run on an AMD EPYC 9554 that led him to declare Lizard obsolete. In both, the conclusion is the same: LZ4 is faster at a slightly better ratio and zstd reaches a much better ratio, so pick Lizard when you already have the data in this format, or when you need decompression the CPU can do cheaply.
+Two tables: the one in the [README](https://github.com/YadeWira/lizard-ex#benchmarks) was measured for this line on an Intel Xeon E5-2697A v4, with lizard-ex 2.3.0, LZ4 1.10.0 and zstd 1.5.7 on the same corpus; the [author's 2025 run](Author-Benchmarks-2025) is the full lzbench comparison on an AMD EPYC 9554 that led him to declare Lizard obsolete. In both, the conclusion is the same: LZ4 is faster at a slightly better ratio and zstd reaches a much better ratio, so pick Lizard when you already have the data in this format, or when you need decompression the CPU can do cheaply.
 
 ## Speed in this line
 
