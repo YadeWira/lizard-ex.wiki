@@ -33,9 +33,11 @@ kept as an artifact.
 
 ## How a release is made
 
-1. Bump `LIZARD_VERSION_*` in `lib/lizard_compress.h` and add the entry at the
-   top of `NEWS`.  `make-release.sh` refuses to package if the header, `NEWS`
-   and the requested version do not agree.
+1. Bump `LIZARD_VERSION_*` in `lib/lizard_compress.h`, add the entry at the
+   top of `NEWS`, and update the `Latest release` line in the README (it is
+   text, not a badge: a badge that fails to load leaves a bare link).
+   `make-release.sh` refuses to package if the header, `NEWS`, the README and
+   the requested version do not agree.
 2. `./make-release.sh` builds the tree, round-trips one level of each
    compression method, runs the bounded suite, and writes a source tarball
    containing only files under version control, reproducible from the tag.
