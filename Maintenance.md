@@ -21,7 +21,8 @@ run and two minutes of decoder fuzzing. See [Testing](Testing).
 
 Fifteen minutes of decoder fuzzing with the corpus carried over from the previous night, so each
 run starts where the last one ended. It found the read past the input in the stream length
-(2.3.1); the long run is not decoration. A finding fails the job and the reproducer is kept as an
+(2.3.1) and the truncated match-length extension (2.3.3); the long run is not
+decoration. A finding fails the job and the reproducer is kept as an
 artifact.
 
 ## How a release is made

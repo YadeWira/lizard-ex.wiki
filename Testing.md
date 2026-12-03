@@ -17,8 +17,9 @@ Everything below runs on every push except the multi-gigabyte cases and the long
 ## What each one is for
 
 - **`test-fast`** is the regression gate: every code path the program can take, on small inputs. It
-  includes `tests/test_blocks.c`, which builds by hand the stream that exposed the
-  stored-block output budget (2.3.2) and requires the decoder to reject it.
+  includes `tests/test_blocks.c`, which builds by hand the streams that exposed the
+  stored-block output budget (2.3.2) and the truncated match-length extension
+  (2.3.3), and requires the decoder to reject them.
 - **`test-binary`** is the release gate, and it does not build anything: it takes a binary path, so
   it works on the artifacts CI produces and on a downloaded release.
 - **`test-interop`** is the portability guarantee: same width ⇒ same bytes; any width ⇒ decodable.

@@ -13,6 +13,7 @@ It found, in the first minutes of each run:
 |---|---|
 | 2.2.1 | the LIZv1 literal copy read up to 15 bytes past the end of the input |
 | 2.3.1 | a corrupt stream length could point the literals stream past the input |
+| 2.3.3 | a match-length extension at the very end of the literal stream read past it |
 
 CI runs the fuzzer for two minutes on every push, and a nightly job runs it for fifteen minutes
 with the corpus carried over from the previous night. A finding fails the job and the reproducer is
