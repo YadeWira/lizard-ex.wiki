@@ -47,10 +47,13 @@ returns a negative value on a damaged stream and never writes past the caller's 
 ## Writes and interruption
 
 A named input always gets its derived output name, `-t` touches nothing, and `--rm` is ignored in
-test mode. The output itself is written to its final name as blocks are produced: a kill or a full
-disk during a write can leave a truncated `.liz`. Atomic replacement (temporary file in the
-destination directory, fsync, rename) is planned with the CLI update; until then, `-t` after
-writing is the check. The source file is never modified.
+test mode. The output is written to `DST.tmp.<pid>` in the destination directory, flushed, fsynced
+and renamed into place (on Windows, `MoveFileEx` replaces only with `-f`); a failed decode removes
+the temporary, and a kill leaves at most the temporary, never a truncated file under the final
+name. `a` also decodes its temporary and compares it with the source before renaming it
+(`--no-verify` turns that off); with stdin as input, or with `--stdout`, there is nothing to
+re-read. `--clean-temps` removes old temporaries of the destination directory (older than an hour,
+and on POSIX whose pid is gone). The source file is never modified.
 
 ## What it does not do
 

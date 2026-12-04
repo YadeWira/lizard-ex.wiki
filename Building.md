@@ -25,7 +25,7 @@ A C99 compiler and `make` are enough; there are no external dependencies.
 
 `make windows` cross-compiles a **statically linked** `lizard.exe` with mingw-w64 from any POSIX
 host. That is the toolchain the release binaries come from, and CI runs those binaries on a real
-Windows runner (234 checks each) before they are attached to a release.
+Windows runner (261 checks each) before they are attached to a release.
 
 **Visual Studio is not supported.** The projects in `visual/` were removed in 2.3.0: they were the
 only build path that needed MSVC, and maintaining a second Windows toolchain bought nothing that

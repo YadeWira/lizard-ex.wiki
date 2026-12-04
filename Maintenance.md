@@ -36,7 +36,7 @@ artifact.
 3. Test the built binaries on the real VMs the project declares (Windows 10 for the Windows
    binaries; the c-ex checklist requires this before a release).
 4. `git tag v<x.y.z> && git push origin v<x.y.z>`, then publish a GitHub release. The release
-   workflow builds the six binaries, checks each one with `tests/test_binary.sh` (234 command line
+   workflow builds the six binaries, checks each one with `tests/test_binary.sh` (261 command line
    checks) before attaching it, and uploads them with `SHA256SUMS`.
 5. Notify zpaq-std, which vendors this codec: project, version, tag, what changed in the decoder
    or the API, and whether its copy should be updated.

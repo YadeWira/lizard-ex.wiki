@@ -7,7 +7,7 @@ Everything below runs on every push except the multi-gigabyte cases and the long
 | Command | What it does | Time |
 |---|---|---|
 | `make test-fast` | fullbench, frametest, a 20 s fuzzer run, the block regression test, and the command line cases for levels, multiple files, sparse files, frame concatenation and test mode | ~2 min |
-| `make test-binary` | 234 checks on an **already built** program: every level, every block size, the frame options, stdin/stdout, multiple files, empty and one-byte inputs, a corrupted stream, missing files | ~1 min |
+| `make test-binary` | 261 checks on an **already built** program: every level, every block size, the frame options, stdin/stdout, multiple files, empty and one-byte inputs, a corrupted stream, missing files | ~1 min |
 | `make test-interop` | builds every target whose toolchain is present and requires every stream to decode with every build, and same-width builds to produce identical bytes | ~7 min |
 | `make test-fuzz` | builds the libFuzzer harness for the decoders with ASan and UBSan, seeds it with valid streams of every method, and runs it | 60 s (+ build) |
 | `make test-valgrind` | the bounded paths under memcheck, built with `-DLIZARD_RESET_MEM` | ~3 min |

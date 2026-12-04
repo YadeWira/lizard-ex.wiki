@@ -2,12 +2,13 @@
 
 All releases: <https://github.com/YadeWira/lizard-ex/releases>
 
-The current release is **2.3.3** (2026-12-03). Every release keeps the block format, the frame
+The current release is **2.4.0** (2026-12-04). Every release keeps the block format, the frame
 format, the API and the levels unchanged, and since 2.2.2 the compressed output is byte-identical
 release to release.
 
 | Tag | Date | Highlights |
 |---|---|---|
+| [v2.4.0](https://github.com/YadeWira/lizard-ex/releases/tag/v2.4.0) | 2026-12-04 | The c-ex CLI: `a`/`x`/`t`/`list`/`info`/`bench`/`selftest`, `-o`/`--output-dir`, atomic writes and verification, color/progress, `--max-output`. Format: unchanged. |
 | [v2.3.3](https://github.com/YadeWira/lizard-ex/releases/tag/v2.3.3) | 2026-12-03 | The LIZv1 decoder read the length of a 254/255 match-length extension without checking that it fits in the input; a block ending right after the 254 read past it. Fixed, with one truncated block per branch in `tests/test_blocks.c`. Format: unchanged. |
 | [v2.3.2](https://github.com/YadeWira/lizard-ex/releases/tag/v2.3.2) | 2026-10-29 | The block decoder did not shrink the output budget after a stored block, so a stored-then-compressed stream could write past the caller's buffer. Fixed; regression test in `tests/test_blocks.c`; block streams added to the fuzzer. Format: unchanged. |
 | [v2.3.1](https://github.com/YadeWira/lizard-ex/releases/tag/v2.3.1) | 2026-10-27 | `Lizard_readStream()` now checks that the end of an uncompressed stream is inside the input. Found by the CI fuzzer. Format: unchanged. |
